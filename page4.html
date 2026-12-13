@@ -1,134 +1,167 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>กำลังดำเนินการ</title>
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-       /* General body styling */
-       body {
-            font-family: 'Arial', sans-serif;
-            background: #faf8f8;
-            text-align: center;
+        :root {
+            --primary: #4b3a7a;
+            --primary-light: #7c5ba6;
+            --line: #e1dcea;
+            --bg: #f3f1f7;
+            --text: #3f3a4d;
+            --muted: #7a7489;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Sarabun', 'Arial', sans-serif;
+            min-height: 100vh;
             margin: 0;
-            padding: 0;
-            height: 100vh;
+            padding: 16px;
             display: flex;
             justify-content: center;
             align-items: center;
-            flex-direction: column;
+            text-align: center;
+            background: var(--bg);
+            color: var(--text);
         }
 
         .container {
-            background-color: rgba(255, 255, 255, 0.9);
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            text-align: center;
-            max-width: 400px;
             width: 100%;
+            max-width: 420px;
+            padding: 30px 26px 32px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(75, 58, 122, 0.08);
         }
+
+        .logo {
+            display: block;
+            width: 100%;
+            max-width: 140px;
+            height: auto;
+            margin: 0 auto 16px;
+        }
+
+        .spinner {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 16px;
+            border: 4px solid var(--line);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
 
         .message {
-            font-size: 24px;
-            font-weight: bold;
-            color: #333;
             margin: 0;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--primary);
         }
 
         .loading {
-            margin-top: 20px;
-            font-size: 18px;
-            color: #555;
+            margin: 8px 0 0;
+            font-size: 15px;
+            color: var(--muted);
         }
 
-        /* Image Classifier Styles */
         #imagePreview {
-            margin-top: 20px;
-            padding: 10px;
-            border: 1px dashed #ccc;
-            text-align: center;
-            font-size: 14px;
-            color: #666;
-            height: 150px;
+            margin: 20px auto 0;
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 6px;
         }
 
         #result {
-            margin-top: 20px;
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
+            margin: 16px 0 0;
+            padding-top: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            border-top: 1px solid var(--line);
+        }
+
+        #result:empty { display: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spinner { animation-duration: 3s; }
         }
     </style>
 </head>
 
 <body>
     <div class="container">
+        <img class="logo" src="03.png" alt="ป้าย" />
+        <div class="spinner" aria-hidden="true"></div>
         <p class="message">กำลังทำการวิเคราะห์ผลเลือด</p>
         <p class="loading">กรุณารอสักครู่...</p>
-        <img id="imagePreview" style="width: 200px; height: auto; display: none;">
+        <img id="imagePreview" alt="ภาพที่ใช้วิเคราะห์" style="display: none;">
         <p id="result"></p>
     </div>
 
     <script>
         let model;
 
-        // ✅ โหลดโมเดล TensorFlow.js
         async function loadModel() {
-            model = await tf.loadLayersModel("Model004/model.json");  // โหลดโมเดลจากไฟล์ model.json
+            model = await tf.loadLayersModel("Model004/model.json");  
             document.querySelector(".loading").innerText = "โมเดลโหลดสำเร็จ! กำลังประมวลผล...";
             classifyImage();
         }
 
-        // ✅ ใช้โมเดลทำการพยากรณ์ (ทำนาย)
         async function classifyImage() {
             const imgElement = document.getElementById("imagePreview");
             imgElement.src = localStorage.getItem("eyeImage");
-            imgElement.style.display = "block"; // แสดงภาพที่ถูกโหลด
+            imgElement.style.display = "block"; 
 
             const tensor = tf.browser.fromPixels(imgElement)
-                .resizeNearestNeighbor([224, 224])  // ปรับขนาดภาพให้เข้ากับโมเดล
+                .resizeNearestNeighbor([224, 224])  
                 .toFloat()
                 .expandDims();
 
             const predictions = model.predict(tensor);
-            const results = await predictions.data(); // ดึงค่าผลลัพธ์ออกมาเป็น array
+            const results = await predictions.data(); 
 
-            const labels = ["โลหิตจาง", "ไม่มีความเสี่ยง"]; // ค่าป้ายกำกับของโมเดล
-            const maxIndex = results.indexOf(Math.max(...results)); // หาค่าที่มีโอกาสสูงสุด
+            const labels = ["โลหิตจาง", "ไม่มีความเสี่ยง"]; 
+            const maxIndex = results.indexOf(Math.max(...results));
             document.getElementById("result").innerText = `ผลลัพธ์: ${labels[maxIndex]}`;
 
-            // ✅ เปลี่ยนหน้าเว็บตามผลลัพธ์ (รอ 2 วินาที)
             setTimeout(() => {
                 window.location.href = (maxIndex === 0) ? "page4.html" : "page5.html";
             }, 2000); // 2 วินาที
         }
 
-        // ✅ โหลดภาพจาก localStorage แล้วรันโมเดล
         document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("imagePreview").src = localStorage.getItem("eyeImage");
             loadModel();
         });
 
-        // 🔹 ฟังก์ชันเดิมที่ใช้สุ่มผลลัพธ์ (ยังคงไว้)
-        const riskDetected = Math.random() > 0.5; // 50% chance of detecting risk
+        const riskDetected = Math.random() > 0.5;
         setTimeout(function () {
             if (riskDetected) {
-                window.location.href = "page4.html"; // Redirect to page6.html if risk is detected
+                window.location.href = "page4.html";
             } else {
-                window.location.href = "page5.html"; // Redirect to page7.html if no risk is detected
+                window.location.href = "page5.html";
             }
-        }, 2000); // 2 วินาที (แต่ไม่ถูกใช้จริง)
+        }, 2000);
     </script>
+
 </body>
+
 </html>
