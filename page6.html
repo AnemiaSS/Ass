@@ -1,165 +1,224 @@
 <!DOCTYPE html>
 <html lang="th">
 
-<head>
+<head> 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ผลการตรวจเลือด</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        /* สไตล์รูปภาพซ้ายบน */
-        .logo {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            margin: 10px;
+        :root {
+            --primary: #4b3a7a;
+            --primary-light: #7c5ba6;
+            --line: #e1dcea;
+            --bg: #f3f1f7;
+            --text: #3f3a4d;
+            --muted: #7a7489;
+            --alert: #b42318;
+            --alert-bg: #fdf1f0;
+            --alert-line: #f3c4bf;
+            --accent: #c98a0b;
         }
 
-        /* General body styling */
+        * { box-sizing: border-box; }
+
         body {
-            font-family: 'Arial', sans-serif;
-            background: #faf8f8;
+            font-family: 'Sarabun', 'Arial', sans-serif;
+            min-height: 100vh;
             margin: 0;
-            padding: 0;
+            padding: 16px;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
         }
 
-        /* Back Button */
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            padding: 28px 26px 30px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(75, 58, 122, 0.08);
+        }
+
+        .logo {
+            display: block;
+            width: 100%;
+            max-width: 150px;
+            margin: 0 auto 12px;
+        }
+
+        .logo img { display: block; width: 100%; height: auto; }
+
         .button-back-top-right {
             position: absolute;
-            top: 20px;
-            right: 20px;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            transition: background-color 0.2s ease;
         }
 
-        /* Main content */
-        .container {
-            padding: 15px;
-            max-width: 90%; /* ปรับขนาดให้เหมาะกับหน้าจอมือถือ */
-            width: 400px;
+        .button-back-top-right:hover { background: var(--bg); }
+
+        .button-back-top-right:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .button-back-top-right img { width: 24px; height: auto; display: block; }
+
+        h1 {
+            margin: 0 0 14px;
+            padding-bottom: 14px;
             text-align: center;
-            margin: 20px;
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--primary);
+            border-bottom: 1px solid var(--line);
         }
 
-        /* Section Styling */
-        h1, h2 {
-            color: #fe1b1b;
+        h2 {
+            margin: 0 0 18px;
+            padding: 12px 14px;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--alert);
+            background: var(--alert-bg);
+            border: 1px solid var(--alert-line);
+            border-left: 5px solid var(--alert);
+            border-radius: 6px;
         }
 
         #images-container {
             display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 15px 0;
-            flex-wrap: wrap; /* รองรับการจัดภาพในหน้าจอเล็ก */
+            gap: 12px;
+            margin: 0 0 20px;
         }
 
-        #images-container div {
+        #images-container > div {
+            flex: 1 1 0;
+            min-width: 0;
             text-align: center;
-            flex-basis: 45%; /* ทำให้แต่ละ div มีพื้นที่ที่พอเหมาะ */
-        }
-
-        #images-container img {
-            width: 150px; /* ปรับขนาดภาพให้เล็กลง */
-            height: 150px;
-            object-fit: cover;
-            border-radius: 8px;
         }
 
         #images-container h3 {
-            font-size: 12px;
-            color: #555;
+            margin: 0 0 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
         }
 
-        /* เพิ่ม media query สำหรับอุปกรณ์ที่มีขนาดหน้าจอเล็ก */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 20px;
-            }
+        #images-container img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 2 / 1;
+            object-fit: cover;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            font-size: 11px;
+            color: var(--muted);
+        }
 
-            h2 {
-                font-size: 16px;
-            }
+        .summary {
+            margin: 0 0 14px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            font-size: 15.5px;
+            line-height: 1.7;
+        }
 
-            #images-container img {
-                width: 150px; /* ลดขนาดภาพเมื่อหน้าจอเล็กลง */
-                height: 150px;
-            }
+        .summary p { margin: 0 0 6px; }
+        .summary p:last-child { margin-bottom: 0; }
+        .summary strong { color: var(--primary); }
 
-            .container {
-                padding: 12px;
-                width: 85%;
-            }
+        .advice {
+            margin: 0;
+            padding: 12px 14px;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--primary);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 6px;
         }
 
         @media (max-width: 480px) {
-            .logo img {
-                width: 100px;
-                height: auto;
-            }
-
-            .button-back-top-right img {
-                width: 40px;
-                height: 35px;
-            }
+            .container { padding: 24px 18px 24px; }
+            h1 { font-size: 19px; padding-top: 4px; }
+            h2 { font-size: 16px; }
+            .logo { max-width: 130px; }
         }
     </style>
 </head>
 
 <body>
-    <a class="logo">
-        <img src="03.png" alt="ป้าย" style="width: 150px; height: auto;">
-    </a>
-
-    <!-- Back Button -->
-    <a href="page4.html" class="button-back-top-right">
-        <img src="2.png" alt="ย้อนกลับ" style="width: 50px; height: auto;">
-    </a>
-
-    <!-- Main content -->
     <div class="container">
+        <a class="logo">
+            <img src="03.png" alt="ป้าย">
+        </a>
+
+        <a href="page4.html" class="button-back-top-right" aria-label="ย้อนกลับ">
+            <img src="2.png" alt="ย้อนกลับ">
+        </a>
+
         <h1>วิเคราะห์ผลเลือดเสร็จสมบูรณ์</h1>
         <h2>ท่านมีความเสี่ยงต่อภาวะโลหิตจาง</h2>
-       
+
         <div id="images-container">
-            <!-- Image สำหรับตาซ้าย -->
+
             <div>
                 <h3>ตาซ้าย</h3>
                 <img id="leftEyeImage" alt="ไม่พบตาซ้าย">
             </div>
-            <!-- Image สำหรับตาขวา -->
+
             <div>
                 <h3>ตาขวา</h3>
                 <img id="rightEyeImage" alt="ไม่พบตาขวา">
             </div>
         </div>
 
-        <p><strong>จากผลการตรวจวิเคราะห์</strong></p>
-        <p>พบว่าค่าความสมบูรณ์ ของเม็ดเลือดของท่านอยู่ในเกณฑ์ต่ำกว่ามาตราฐาน </p>
-        <p>คำแนะนำ: ควรรีบพบเเพทย์ผู้เชี่ยวชาญเพื่อทำการตรวจอย่างละเอียด</p>
-
-        <!-- Load images from localStorage -->
-        <script>
-            const rightImageData = localStorage.getItem('rightEyeImage');
-            const leftImageData = localStorage.getItem('leftEyeImage');
-
-            if (rightImageData) {
-                document.getElementById('rightEyeImage').src = rightImageData;
-            } else {
-                document.getElementById('rightEyeImage').alt = "ไม่พบภาพตาขวา";
-            }
-
-            if (leftImageData) {
-                document.getElementById('leftEyeImage').src = leftImageData;
-            } else {
-                document.getElementById('leftEyeImage').alt = "ไม่พบภาพตาซ้าย";
-            }
-        </script>
+        <div class="summary">
+            <p><strong>จากผลการตรวจวิเคราะห์</strong></p>
+            <p>พบว่าค่าความสมบูรณ์ ของเม็ดเลือดของท่านอยู่ในเกณฑ์ต่ำกว่ามาตรฐาน</p>
+        </div>
+        <p class="advice">คำแนะนำ: ควรรีบพบแพทย์ผู้เชี่ยวชาญเพื่อทำการตรวจอย่างละเอียด</p>
     </div>
+
+    <script>
+        const rightImageData = localStorage.getItem('rightEyeImage');
+        const leftImageData = localStorage.getItem('leftEyeImage');
+
+        if (rightImageData) {
+            document.getElementById('rightEyeImage').src = rightImageData;
+        } else {
+            document.getElementById('rightEyeImage').alt = "ไม่พบภาพตาขวา";
+        }
+
+        if (leftImageData) {
+            document.getElementById('leftEyeImage').src = leftImageData;
+        } else {
+            document.getElementById('leftEyeImage').alt = "ไม่พบภาพตาซ้าย";
+        }
+    </script>
 </body>
 
 </html>
