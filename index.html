@@ -4,123 +4,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ข้อกำหนดในการเข้าใช้งาน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #4b3a7a;
+            --primary-light: #7c5ba6;
+            --line: #e1dcea;
+            --bg: #f3f1f7;
+            --text: #3f3a4d;
+            --muted: #7a7489;
+            --accent: #c98a0b;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: 'Arial', sans-serif;
+            font-family: 'Sarabun', 'Arial', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            background: #f4f4f4;
-            flex-direction: column;
-            margin: 0;
-            padding: 0;
+            background: var(--bg);
+            color: var(--text);
         }
 
         .container {
-            padding: 20px;
-            border-radius: 20px;
-            text-align: center;
-            width: 90%;
-            max-width: 400px; /* ขนาดสูงสุด */
-            margin: 20px;
-            box-sizing: border-box;
-            background-color: #fff;
-            border: 2px solid #fff;
+            width: 100%;
+            max-width: 420px;
+            padding: 28px 26px 30px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(75, 58, 122, 0.08);
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            margin: 0 auto 14px;
         }
 
         h1 {
+            margin: 0 0 6px;
             text-align: center;
-            color: #7c5ba6;
-            font-size: 24px; /* ขนาดฟอนต์เพิ่มขึ้น */
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
         }
 
-        h2 {
-            font-size: 26px; /* ขนาดฟอนต์เพิ่มขึ้น */
-            color: #7c5ba6;
-            margin-bottom: 20px;
+        .sub {
+            margin: 0 0 18px;
+            padding-bottom: 16px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
         }
 
         ul {
-            text-align: left;
-            margin: 20px 0;
+            margin: 0 0 20px;
             padding: 0;
-            list-style-type: none;
+            list-style: none;
         }
 
         ul li {
-            margin: 10px 0;
-            font-size: 16px; /* ขนาดฟอนต์เพิ่มขึ้น */
-            color: #555555;
+            position: relative;
+            margin: 0;
+            padding: 11px 0 11px 22px;
+            font-size: 15.5px;
+            line-height: 1.5;
+            border-bottom: 1px solid var(--line);
+        }
+
+        ul li:last-child { border-bottom: none; }
+
+        ul li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 19px;
+            width: 7px;
+            height: 7px;
+            background: var(--primary-light);
+            border-radius: 50%;
         }
 
         label {
             display: flex;
             align-items: center;
-            justify-content: left;
-            font-size: 16px; /* ขนาดฟอนต์เพิ่มขึ้น */
-            color: #5A3D9A;
-            margin-bottom: 5px;
-            font-weight: bold;
-            gap: 10px;
-            padding-left: 10px;
-            padding-right: 10px;
+            gap: 12px;
+            padding: 12px 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            cursor: pointer;
         }
 
         input[type="checkbox"] {
-            width: 30px;
-            height: 30px;
-            margin-left: 10px;
-            accent-color: #7c5ba6;
+            appearance: none;
+            -webkit-appearance: none;
+            flex: none;
+            width: 22px;
+            height: 22px;
+            margin: 0;
+            display: grid;
+            place-content: center;
+            background: #fff;
+            border: 2px solid var(--primary-light);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        input[type="checkbox"]::after {
+            content: "";
+            width: 5px;
+            height: 10px;
+            margin-top: -2px;
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg) scale(0);
+            transition: transform 0.15s ease;
+        }
+
+        input[type="checkbox"]:checked { background: var(--primary); border-color: var(--primary); }
+        input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
+
+        input[type="checkbox"]:focus-visible,
+        .button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
         }
 
         .button {
             display: block;
             width: 100%;
-            max-width: 300px;
-            margin: 10px auto;
-            padding: 12px 20px;
-            font-size: 18px; /* ขนาดฟอนต์เพิ่มขึ้น */
-            font-weight: bold;
-            text-align: center;
-            color: #FFFFFF;
-            background-color: #f5b62a;
+            margin: 18px 0 0;
+            padding: 13px 20px;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            color: #fff;
+            background-color: var(--primary);
             border: none;
-            border-radius: 25px;
-            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 8px;
             cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
         }
 
-        .button:hover {
-            background-color: #f07325;
-        }
-
-        .button:active {
-            background-color: #f5b62a;
-            transform: translateY(3px);
-        }
-
-        .xx {
-            position: absolute;
-            top: 0;
-            left: 0;
-            margin: 10px;
-        }
-
-        #login-container {
-            position: absolute;
-            top: 10px;
-        }
-
-        /* รูปภาพตำแหน่งเหนือหัวข้อ */
-        img {
-            width: 100%; /* ปรับขนาดรูปภาพให้พอดีกับหน้าจอมือถือ */
-            max-width: 350px;
-            height: auto;
-            margin: 0 auto;
-            display: block;
-        }
-
+        .button:hover { background-color: var(--primary-light); }
+        .button:active { transform: translateY(1px); }
     </style>
 </head>
 
@@ -128,6 +172,7 @@
     <div class="container active" id="conditions-screen">
         <img src="03.png" alt="ป้าย" />
         <h1>ข้อกำหนดในการเข้าใช้งาน</h1>
+        <p class="sub">โปรดตรวจสอบคุณสมบัติของท่านก่อนลงทะเบียน</p>
         <ul>
             <li>อายุ 18 ปีขึ้นไป</li>
             <li>ไม่มีโรคตาหรือหยอดยาตาภายใน 1 เดือน</li>
@@ -147,7 +192,7 @@
             const conditionsChecked = document.getElementById("conditions-check").checked;
 
             if (conditionsChecked) {
-                window.location.href = "page2-1.html"; // ไปยังหน้า 1.html หรือหน้าถัดไป
+                window.location.href = "page2-1.html"; 
             } else {
                 alert("กรุณายอมรับข้อกำหนดก่อน");
             }
