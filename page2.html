@@ -4,210 +4,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>คำแนะนำการใช้งาน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #4b3a7a;
+            --primary-light: #7c5ba6;
+            --line: #e1dcea;
+            --bg: #f3f1f7;
+            --text: #3f3a4d;
+            --accent: #c98a0b;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: 'Arial', sans-serif;
-            text-align: center;
+            font-family: 'Sarabun', 'Arial', sans-serif;
+            min-height: 100vh;
             margin: 0;
-            padding: 0;
-            height: 100vh;
+            padding: 16px;
             display: flex;
             justify-content: center;
             align-items: center;
-            flex-direction: column;
-            overflow: hidden;
-            background-color: #f5f5f5;
+            background: var(--bg);
+            color: var(--text);
         }
 
         .container {
-            padding: 30px 25px;
-            border-radius: 20px;
-            text-align: center;
-            width: 90%;
-            max-width: 400px;
-            /* ปรับขนาด container สำหรับมือถือ */
-            margin: 20px;
-            box-sizing: border-box;
-            box-shadow: none;
-            border: none;
+            width: 100%;
+            max-width: 440px;
+            padding: 28px 26px 30px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(75, 58, 122, 0.08);
         }
 
-        h1 {
-            font-family: 'Prompt', 'Sarabun', sans-serif;
-            font-weight: bold;
-            font-size: 28px;
-            /* ปรับให้ตัวอักษรใหญ่ขึ้น */
-            color: #7c5ba6;
-            margin-bottom: 20px;
-            line-height: 1.6;
-            padding-left: 10px;
-            padding-right: 10px;
+        img {
+            display: block;
+            width: 100%;
+            max-width: 190px;
+            height: auto;
+            margin: 0 auto 14px;
         }
 
         h2 {
-            font-size: 24px;
-            /* ปรับขนาดฟอนต์ให้เหมาะสม */
-            color: #7c5ba6;
-            margin-bottom: 20px;
+            margin: 0 0 18px;
+            padding-bottom: 14px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 1px solid var(--line);
         }
 
         ul {
-            text-align: left;
-            margin: 20px 0;
+            margin: 0;
             padding: 0;
-            list-style-type: none;
+            list-style: none;
         }
 
         ul li {
-            margin: 10px 0;
-            font-size: 16px;
-            /* ปรับขนาดฟอนต์ของรายการ */
-            color: #555555;
+            margin: 0 0 18px;
+            font-size: 15.5px;
+            line-height: 1.7;
         }
 
-        label {
+        ul li strong {
             display: flex;
             align-items: center;
-            justify-content: left;
-            font-size: 16px;
-            /* ลดขนาดฟอนต์ */
-            color: #5A3D9A;
-            margin-bottom: 5px;
-            font-weight: bold;
             gap: 10px;
-            padding-left: 10px;
-            padding-right: 10px;
+            margin-bottom: 6px;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--primary);
         }
 
-        input[type="checkbox"] {
-            width: 25px;
-            height: 25px;
-            margin-left: 10px;
-            accent-color: #7c5ba6;
+        .num {
+            flex: none;
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            background: var(--primary);
+            border-radius: 4px;
         }
 
-        input[type="text"],
-        input[type="tel"],
-        input[type="date"] {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 2px solid #7c5ba6;
-            border-radius: 8px;
-            font-size: 16px;
-            /* ลดขนาดฟอนต์ */
-            box-sizing: border-box;
-            background-color: #f9f9f9;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-            padding-left: 10px;
-            padding-right: 10px;
+        ul li span.item {
+            display: block;
+            position: relative;
+            padding: 3px 0 3px 36px;
+            border-bottom: 1px solid var(--line);
         }
 
-        input[type="text"]:focus,
-        input[type="tel"]:focus,
-        input[type="date"]:focus {
-            border-color: #f5b62a;
-            box-shadow: none;
-            outline: none;
-        }
+        ul li span.item:last-child { border-bottom: none; }
 
-        input::placeholder {
-            color: #888;
+        ul li span.item::before {
+            content: "";
+            position: absolute;
+            left: 12px;
+            top: 15px;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-light);
+            border-radius: 50%;
         }
 
         .button {
             display: block;
             width: 100%;
-            max-width: 250px;
-            /* ปรับขนาดปุ่ม */
-            margin: 10px auto;
-            padding: 12px 20px;
-            font-size: 16px;
-            /* ลดขนาดฟอนต์ของปุ่ม */
-            font-weight: bold;
-            text-align: center;
-            color: #FFFFFF;
-            background-color: #f5b62a;
+            margin: 24px 0 0;
+            padding: 13px 20px;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            color: #fff;
+            background-color: var(--primary);
             border: none;
-            border-radius: 25px;
-            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            border-radius: 8px;
             cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
         }
 
-        .button:hover {
-            background-color: #f07325;
-        }
+        .button:hover { background-color: var(--primary-light); }
+        .button:active { transform: translateY(1px); }
 
-        .button:active {
-            background-color: #f5b62a;
-            transform: translateY(3px);
-        }
-
-        .container,
-        .card {
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            width: 100%;
-            max-width: 500px;
-            display: none;
-            transition: opacity 0.3s ease-in-out;
-        }
-
-        .active {
-            display: block;
-            opacity: 1;
-        }
-
-        .xx {
-            position: absolute;
-            top: 0;
-            left: 0;
-            margin: 10px;
+        .button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
         }
     </style>
 </head>
 
 <body>
-    <div class="xx">
-        <img src="03.png" alt="ป้าย" style="width: 150px; height: 70px;">
+    <div class="container active" id="confirmation-screen">
+        <img src="03.png" alt="ป้าย" />
+        <h2>คำแนะนำการใช้งาน</h2>
+
+        <ul>
+            <li>
+                <strong><span class="num">1</span>เตรียมตัว</strong>
+                <span class="item">ใช้ถุงใต้ตาเป็นจุดสังเกต</span>
+                <span class="item">ควรใช้แสงสว่างเพียงพอ</span>
+                <span class="item">ทำความสะอาดรอบดวงตา</span>
+                <span class="item">ตรวจสอบให้ไม่มีสิ่งใดบังถุงใต้ตา</span>
+            </li>
+            <li>
+                <strong><span class="num">2</span>เมื่อเข้าสู่หน้าถ่ายรูป</strong>
+                <span class="item">ดึงเปลือกตาขวาลง</span>
+                <span class="item">เลื่อนตาและถุงใต้ตาให้อยู่ในกล้อง</span>
+                <span class="item">หากตาอยู่ในกล้องแล้ว ก็สามารถกดถ่ายได้เลย</span>
+                <span class="item">กดถ่ายรูปเมื่อมั่นใจในตำแหน่ง</span>
+            </li>
+        </ul>
+
+        <button class="button" onclick="startShooting()">เริ่มการถ่ายภาพ</button>
     </div>
 
-    <!-- คอนเทนเนอร์เนื้อหา -->
-    <div class="container active" id="conditions-screen">
-        <div class="container active" id="confirmation-screen">
-            <h2>คำแนะนำการใช้งาน</h2>
-            <div class="confirmation">
-                <ul>
-                    <li><strong>1. เตรียมตัว</strong><br>
-                        - ใช้ถุงใต้ตาเป็นจุดสังเกต<br>
-                        - ควรใช้แสงสว่างเพียงพอ<br>
-                        - ทำความสะอาดรอบดวงตา<br>
-                        - ตรวจสอบให้ไม่มีสิ่งใดบังถุงใต้ตา
-                    </li>
-                    <li><strong>2. เมื่อเข้าสู่หน้าถ่ายรูป</strong><br>
-                        - ดึงเปลือกตาขวาลง<br>
-                        - เลื่อนตาและถุงใต้ตาให้อยู่ในกล้อง<br>
-                        - หากตาอยู่ในกล้องเเล้ว ก็สามารถกดถ่ายได้เลย<br>
-                        - กดถ่ายรูปเมื่อมั่นใจในตำแหน่ง
-                    </li>
-                </ul>
-            </div>
-            <button class="button" onclick="startShooting()">เริ่มการถ่ายภาพ</button>
-        </div>
-
-        <script>
-            function startShooting() {
-                // เปลี่ยนหน้าไปยัง 2.html
-                window.location.href = 'page3.html';
-            }
-
-            // รอโหลดหน้าจอ
-            window.onload = function () {
-                // แสดงหน้าจอคำแนะนำเริ่มต้น
-                document.getElementById('confirmation-screen').classList.add('active');
-            }
-        </script>
+    <script>
+        function startShooting() {
+            window.location.href = 'page3.html';
+        }
+    </script>
 </body>
 
 </html>
