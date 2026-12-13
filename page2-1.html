@@ -5,7 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>เข้าสู่ระบบ / ลงทะเบียน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #4b3a7a;
+            --primary-light: #7c5ba6;
+            --line: #e1dcea;
+            --bg: #f3f1f7;
+            --text: #3f3a4d;
+            --muted: #7a7489;
+            --accent: #c98a0b;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -13,152 +26,120 @@
         }
 
         body {
-            font-family: 'Arial', sans-serif;
+            font-family: 'Sarabun', 'Arial', sans-serif;
+            min-height: 100vh;
+            padding: 16px;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            background: #f4f4f4;
-            flex-direction: column;
+            background: var(--bg);
+            color: var(--text);
         }
 
         .container {
-            width: 90%;
-            max-width: 500px;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 440px;
+            padding: 28px 26px 30px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 5px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(75, 58, 122, 0.08);
             text-align: left;
         }
 
+        img {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            margin: 0 auto 14px;
+        }
+
         h1 {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
             text-align: center;
-            color: #7c5ba6;
-            font-size: 26px; /* ขนาดฟอนต์เพิ่มขึ้น */
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 1px solid var(--line);
         }
 
         label {
-            font-weight: bold;
-            color: #7c5ba6;
-            font-size: 16px; /* ขนาดฟอนต์เพิ่มขึ้น */
+            display: block;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--primary);
         }
 
         input, select {
             width: 100%;
-            padding: 12px;
-            margin: 5px 0 15px;
-            border: 2px solid #7c5ba6;
-            border-radius: 5px;
-            font-size: 18px; /* ขนาดฟอนต์เพิ่มขึ้น */
+            padding: 11px 12px;
+            margin: 5px 0 16px;
+            font-family: inherit;
+            font-size: 16px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid #c9c2d8;
+            border-radius: 6px;
             outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input::placeholder { color: #a9a3b8; }
+
+        input:focus, select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(124, 91, 166, 0.15);
         }
 
         button {
+            display: block;
             width: 100%;
-            padding: 12px;
-            font-size: 18px; /* ขนาดฟอนต์เพิ่มขึ้น */
-            font-weight: bold;
-            background: #f5b62a;
-            color: white;
+            margin-top: 4px;
+            padding: 13px 20px;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            color: #fff;
+            background: var(--primary);
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: background 0.3s ease;
+            transition: background-color 0.2s ease, transform 0.1s ease;
         }
 
-        button:hover {
-            background: #f07325;
+        button:hover { background: var(--primary-light); }
+        button:active { transform: translateY(1px); }
+
+        button:focus-visible,
+        .switch-text a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
         }
 
-        #register-container {
-            display: none;
-        }
-
-        .purple-bar {
-            width: 100%;
-            height: 60px;
-            background-color: #5A3D9A;
-            position: fixed;
-            left: 0;
-            z-index: 10;
-        }
-
-        .purple-bar.top {
-            top: 0;
-        }
-
-        .purple-bar.bottom {
-            bottom: 0;
-        }
+        #register-container { display: none; }
 
         .switch-text {
+            margin-top: 18px;
+            padding-top: 16px;
             text-align: center;
-            color: #555;
-            font-size: 16px; /* ขนาดฟอนต์เพิ่มขึ้น */
-            margin-top: 10px;
+            font-size: 14.5px;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
         }
 
         .switch-text a {
-            color: #7c5ba6;
-            text-decoration: none;
-            font-weight: bold;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: underline;
         }
 
-        /* ปรับขนาดสำหรับมือถือ */
         @media (max-width: 480px) {
-            body {
-                padding: 10px;
-            }
-
-            .container {
-                padding: 15px;
-                width: 100%;
-            }
-
-            h1 {
-                font-size: 20px;
-            }
-
-            label, input, select, button {
-                font-size: 16px;
-            }
-
-            button {
-                padding: 10px;
-            }
-
-            #login-container img,
-            #register-container img {
-                width: 80%;
-                max-width: 250px; /* ปรับขนาดภาพให้เล็กลงสำหรับมือถือ */
-                height: auto;
-                margin-bottom: 10px; /* ลดระยะห่างใต้ภาพ */
-            }
-        }
-
-        /* Style for the image */
-        #login-container img,
-        #register-container img {
-            width: 70%;
-            max-width: 300px; /* ปรับขนาดภาพที่แสดงบนหน้าจอที่ใหญ่กว่า */
-            height: auto;
-            margin-bottom: 20px;
-        }
-        .xx {
-            position: absolute;
-            top: 0;
-            left: 0;
-            margin: 10px;
-        }
-
-         /* รูปภาพตำแหน่งเหนือหัวข้อ */
-         img {
-            width: 100%; /* ปรับขนาดรูปภาพให้พอดีกับหน้าจอมือถือ */
-            max-width: 350px;
-            height: auto;
-            margin: 0 auto;
-            display: block;
+            .container { padding: 22px 18px 24px; }
+            h1 { font-size: 20px; }
+            img { max-width: 170px; }
         }
     </style>
 </head>
@@ -174,29 +155,27 @@
     </div>
 
     <div class="container" id="register-container">
-        <div class="xx">
-            <img src="03.png" alt="ป้าย" style="width: 150px; height: 70px;">
-        </div>
+        <img src="03.png" alt="ป้าย" />
         <h1>ลงทะเบียน</h1>
-        <label>ชื่อ</label>
+        <label for="name">ชื่อ</label>
         <input type="text" id="name" placeholder="ชื่อ" required>
 
-        <label>นามสกุล</label>
+        <label for="surname">นามสกุล</label>
         <input type="text" id="surname" placeholder="นามสกุล" required>
 
-        <label>เพศ</label>
+        <label for="gender">เพศ</label>
         <select id="gender">
             <option value="ชาย">ชาย</option>
             <option value="หญิง">หญิง</option>
         </select>
 
-        <label>วันเดือนปีเกิด</label>
+        <label for="dob">วันเดือนปีเกิด</label>
         <input type="date" id="dob" required>
 
-        <label>สัญชาติ</label>
+        <label for="nationality">สัญชาติ</label>
         <input type="text" id="nationality" placeholder="สัญชาติ" required>
 
-        <label>เบอร์โทรศัพท์</label>
+        <label for="phone">เบอร์โทรศัพท์</label>
         <input type="tel" id="phone" placeholder="เบอร์โทรศัพท์" required>
 
         <button onclick="register()">ลงทะเบียน</button>
@@ -250,7 +229,6 @@
             document.getElementById("login-container").style.display = "block";
         }
 
-        // ตรวจสอบว่ามีข้อมูลอยู่แล้วหรือไม่
         window.onload = function () {
             if (localStorage.getItem("phone")) {
                 showLogin();
